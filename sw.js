@@ -1,13 +1,13 @@
 /* Corsiva Offline PWA Service Worker — auto-generated at build time */
-const CACHE_NAME = 'corsiva-pwa-bfb6ffb03ba9';
+const CACHE_NAME = 'corsiva-pwa-281c21d5f356';
 const PRECACHE_ASSETS = [
   "./",
-  "./assets/engineWeb-D8n4j1OS.js",
-  "./assets/index-B42R3AcI.js",
+  "./assets/engineWeb-BruSguHt.js",
   "./assets/index-BFu5Ua4H.css",
-  "./assets/web-BSS8rnqA.js",
-  "./assets/web-BhWKP_9i.js",
-  "./assets/web-CDkuKZlM.js",
+  "./assets/index-CYntJCKs.js",
+  "./assets/web-7RWx6WAq.js",
+  "./assets/web-D2-Y_8xU.js",
+  "./assets/web-eddhMmJe.js",
   "./guide/step-1-prompt.png",
   "./guide/step-2-antigravity.png",
   "./guide/step-3-import.png",
