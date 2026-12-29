@@ -24,11 +24,18 @@
           if (saved === 'dark' || !saved) {
             document.documentElement.classList.add('dark');
           }
+          var savedLang = localStorage.getItem('corsiva_lang');
+          var lang = savedLang === 'it' || savedLang === 'en'
+            ? savedLang
+            : ((navigator.languages && navigator.languages[0]) || navigator.language || 'it').toLowerCase().indexOf('it') === 0
+              ? 'it'
+              : 'en';
+          document.documentElement.lang = lang;
         } catch (e) {}
       })();
     </script>
-    <script type="module" crossorigin src="./assets/index-BWbGwlRn.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-Br8HsOxq.css">
+    <script type="module" crossorigin src="./assets/index-B1d3C338.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DidOlyCm.css">
   </head>
   <body class="bg-sidebar text-ink antialiased selection:bg-indigo-500/20">
     <div id="root"></div>
