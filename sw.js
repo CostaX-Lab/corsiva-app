@@ -1,5 +1,5 @@
 /* Corsiva Offline PWA Service Worker — auto-generated at build time */
-const CACHE_NAME = 'corsiva-pwa-62f5f6f9d106';
+const CACHE_NAME = 'corsiva-pwa-522eadadaf26';
 const PRECACHE_ASSETS = [
   "./",
   "./assets/engineWeb-DefqYKvc.js",
