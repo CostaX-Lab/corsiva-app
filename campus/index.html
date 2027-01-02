@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#202020" />
+    <meta name="description" content="Corsiva — Gestione universitaria 100% locale e offline." />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Corsiva" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; frame-src 'self' blob:; object-src 'self' blob:; font-src 'self' data:; connect-src 'self' https://corsiva-sync.costax-corsiva.workers.dev; worker-src 'self'; manifest-src 'self';"
+    />
+    <meta name="robots" content="noindex" />
+    <meta name="corsiva-storage-ns" content="corsiva_prova_campus" />
+    <script>
+      // Versione di prova: se l'app pubblica e' installata, il suo service worker salva questa pagina
+      // come copia offline. Qui si rimette al suo posto quella originale.
+      addEventListener('load', function () {
+        setTimeout(function () {
+          if (!window.caches) return;
+          var root = new URL('../', location.href).href;
+          caches.keys().then(function (keys) {
+            keys.filter(function (k) { return k.indexOf('corsiva-pwa-') === 0; }).forEach(function (k) {
+              fetch(root + '?ripristino=' + Date.now(), { cache: 'no-store' }).then(function (r) {
+                if (!r.ok) return;
+                return caches.open(k).then(function (c) { return c.put(root + 'index.html', r); });
+              }).catch(function () {});
+            });
+          }).catch(function () {});
+        }, 2500);
+      });
+    </script>
+    <title>Corsiva Campus (prova)</title>
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
+    <style>
+      #corsiva-boot-splash {
+        position: fixed;
+        inset: 0;
+        z-index: 9999;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #202020;
+        opacity: 1;
+        transition: opacity 280ms cubic-bezier(0.22, 1, 0.36, 1);
+        pointer-events: none;
+      }
+      #corsiva-boot-splash svg {
+        transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), opacity 220ms ease-out;
+      }
+      #corsiva-boot-splash.is-hiding {
+        opacity: 0;
+      }
+      #corsiva-boot-splash.is-hiding svg {
+        transform: scale(1.08);
+        opacity: 0;
+      }
+    </style>
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('corsiva_theme');
+          if (saved === 'dark' || !saved) {
+            document.documentElement.classList.add('dark');
+          }
+          var savedLang = localStorage.getItem('corsiva_lang');
+          var lang = savedLang === 'it' || savedLang === 'en'
+            ? savedLang
+            : ((navigator.languages && navigator.languages[0]) || navigator.language || 'it').toLowerCase().indexOf('it') === 0
+              ? 'it'
+              : 'en';
+          document.documentElement.lang = lang;
+        } catch (e) {}
+      })();
+    </script>
+    <script type="module" crossorigin src="./assets/index-C07lRIy8.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-t_wklHSP.css">
+  </head>
+  <body class="bg-sidebar text-ink antialiased selection:bg-indigo-500/20">
+    <div id="root" style="height:100%;width:100%"></div>
+    <div id="corsiva-boot-splash" aria-hidden="true">
+      <svg viewBox="0 0 1024 1024" fill="none" xmlns="http://www.w3.org/2000/svg" width="128" height="128" aria-hidden="true">
+        <defs>
+          <linearGradient id="boot-bg" x1="70" y1="50" x2="960" y2="970" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#2B228C" />
+            <stop offset="48%" stop-color="#4741E6" />
+            <stop offset="100%" stop-color="#7C2BF5" />
+          </linearGradient>
+          <linearGradient id="boot-outer" x1="220" y1="800" x2="800" y2="200" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#8A89FF" stop-opacity="0.9" />
+            <stop offset="50%" stop-color="#B9A6FF" stop-opacity="0.96" />
+            <stop offset="100%" stop-color="#E1D4FF" />
+          </linearGradient>
+          <linearGradient id="boot-inner" x1="300" y1="512" x2="730" y2="512" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#FFFFFF" />
+            <stop offset="70%" stop-color="#F8F5FF" />
+            <stop offset="100%" stop-color="#EDE6FF" />
+          </linearGradient>
+        </defs>
+        <rect width="1024" height="1024" rx="236" fill="url(#boot-bg)" />
+        <path d="M 769.94 739.85 A 328 328 0 1 1 769.94 284.15 L 647.66 402.24 A 158 158 0 0 0 603.40 370.39 L 686.62 287.17 A 272 272 0 1 0 686.62 736.83 L 603.40 653.61 A 158 158 0 0 0 647.66 621.76 Z" fill="url(#boot-outer)" />
+        <path d="M 653.20 704.93 A 226 226 0 1 1 653.20 319.07 L 603.40 370.39 A 158 158 0 1 0 603.40 653.61 Z" fill="url(#boot-inner)" />
+      </svg>
+    </div>
+    <script>
+      (function () {
+        var el = document.getElementById('corsiva-boot-splash');
+        if (!el) return;
+        try {
+          if (window.Capacitor && typeof window.Capacitor.getPlatform === 'function' && window.Capacitor.getPlatform() === 'android') {
+            el.remove();
+            return;
+          }
+        } catch (e) {}
+        setTimeout(function () {
+          var node = document.getElementById('corsiva-boot-splash');
+          if (!node) return;
+          node.classList.add('is-hiding');
+          setTimeout(function () {
+            if (node.parentNode) node.parentNode.removeChild(node);
+          }, 340);
+        }, 2600);
+      })();
+    </script>
+  </body>
+</html>
