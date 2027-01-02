@@ -7,8 +7,8 @@
   "display": "standalone",
   "orientation": "any",
   "lang": "it",
-  "theme_color": "#191919",
-  "background_color": "#191919",
+  "theme_color": "#1b1b38",
+  "background_color": "#14142b",
   "categories": [
     "education",
     "productivity"
